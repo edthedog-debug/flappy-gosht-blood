@@ -4,11 +4,6 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
-    inputs:
-      enable_blood_build:
-        description: "Attempt Blood WASM build (requires toolchain install step)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -25,14 +20,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+      - name: Build WASM package
+        run: wasm-pack build --target web --release
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Build Blood WASM
-        if: ${{ inputs.enable_blood_build }}
-        run: |
-          echo "Blood toolchain is not installed on the runner yet."
-          exit 1
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
