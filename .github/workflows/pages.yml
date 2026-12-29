@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      enable_blood_build:
+        description: "Attempt Blood WASM build (requires toolchain install step)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,9 +29,10 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build Blood WASM
+        if: ${{ inputs.enable_blood_build }}
         run: |
-          # Replace with your actual Blood toolchain install/build command
-          blood build --target wasm32 --release
+          echo "Blood toolchain is not installed on the runner yet."
+          exit 1
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
