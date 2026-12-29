@@ -27,6 +27,7 @@
       box-shadow: 0 20px 50px rgba(99, 102, 241, 0.25);
       touch-action: manipulation;
       background: #0b0f19;
+      -webkit-tap-highlight-color: transparent;
     }
     p {
       color: #94a3b8;
@@ -43,26 +44,15 @@
   </style>
 </head>
 <body>
-  <canvas id="blood-canvas" width="400" height="600"></canvas>
-  <p>Built with <strong>Blood</strong> &amp; WebAssembly · Press Space or Tap to float</p>
-  <div id="wasm-error" role="alert" aria-live="polite"></div>
+  <canvas id="game-canvas" width="400" height="600"></canvas>
+  <p>Built with <strong>Rust</strong> &amp; WebAssembly · Tap or press Space to float</p>
+  <div id="wasm-error" role="alert"></div>
   <script type="module">
-    const canvas = document.getElementById("blood-canvas");
-    const errorEl = document.getElementById("wasm-error");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = 400 * dpr;
-    canvas.height = 600 * dpr;
-
-    try {
-      const mod = await import("./dist/flappy-ghost.js");
-      if (typeof mod.default !== "function") {
-        throw new Error("Missing default export in ./dist/flappy-ghost.js");
-      }
-      await mod.default({ canvas, dpr });
-    } catch (err) {
-      errorEl.textContent = `Failed to load Blood WASM bundle: ${err.message}`;
-    }
+    import init from "./pkg/flappy_ghost.js";
+    init().catch((err) => {
+      document.getElementById("wasm-error").textContent =
+        `Failed to load Rust WASM bundle: ${err.message}`;
+    });
   </script>
 </body>
 </html>
