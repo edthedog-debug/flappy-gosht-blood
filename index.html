@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Ghost</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070a12;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 12px;
+    }
+    canvas {
+      border: 2px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.25);
+      touch-action: manipulation;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="blood-canvas" width="400" height="600"></canvas>
+  <p>Built with <strong>Blood</strong> &amp; WebAssembly · Press Space or Tap to float</p>
+  <script type="module">
+    import init from "./dist/flappy-ghost.js";
+    init();
+  </script>
+</body>
+</html>
