@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Flappy Ghost</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,27 +14,55 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 16px;
       gap: 12px;
     }
     canvas {
+      width: min(400px, 100%);
+      height: auto;
+      aspect-ratio: 400 / 600;
       border: 2px solid #334155;
       border-radius: 12px;
       box-shadow: 0 20px 50px rgba(99, 102, 241, 0.25);
       touch-action: manipulation;
+      background: #0b0f19;
     }
     p {
       color: #94a3b8;
       font-size: 0.875rem;
+      text-align: center;
+    }
+    #wasm-error {
+      max-width: 400px;
+      font-size: 0.75rem;
+      color: #fca5a5;
+      text-align: center;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
   <canvas id="blood-canvas" width="400" height="600"></canvas>
   <p>Built with <strong>Blood</strong> &amp; WebAssembly · Press Space or Tap to float</p>
+  <div id="wasm-error" role="alert" aria-live="polite"></div>
   <script type="module">
-    import init from "./dist/flappy-ghost.js";
-    init();
+    const canvas = document.getElementById("blood-canvas");
+    const errorEl = document.getElementById("wasm-error");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = 400 * dpr;
+    canvas.height = 600 * dpr;
+
+    try {
+      const mod = await import("./dist/flappy-ghost.js");
+      if (typeof mod.default !== "function") {
+        throw new Error("Missing default export in ./dist/flappy-ghost.js");
+      }
+      await mod.default({ canvas, dpr });
+    } catch (err) {
+      errorEl.textContent = `Failed to load Blood WASM bundle: ${err.message}`;
+    }
   </script>
 </body>
 </html>
