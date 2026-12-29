@@ -1,0 +1,13 @@
+[package]
+name = "flappy-ghost"
+version = "0.1.0"
+edition = "2026"
+description = "An arcade game featuring a floating ghost, built with Blood and WebAssembly."
+
+[dependencies]
+ui = { builtin = true }
+math = { builtin = true }
+rand = { builtin = true }
+
+[target.wasm32]
+out_dir = "dist"
